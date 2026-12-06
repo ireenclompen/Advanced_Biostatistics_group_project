@@ -1,0 +1,64 @@
+---
+title: "group_project"
+author: "Ireen Clompen"
+date: "2026-12-04"
+output: html_document
+---
+
+```{r setup}
+setwd("C:/Users/ireen/OneDrive - UGent/2026-2027/ST/group project")
+data <- read.table("Data1.txt", header=TRUE)
+
+library(ggplot2)
+library(tidyverse)
+```
+
+```{r data exploration}
+data$pop <- factor(x=data$pop)
+data$exp <- factor(x=data$exp, levels=c("R", "E"))
+
+# summary table
+summ <- data %>%
+  group_by(exp, pop, cd) %>%
+  summarise(n = n(), mean = mean(mt), sd = sd(mt), se = sd/sqrt(n), .groups = "drop")
+summ
+
+# raw-data scatterplot
+ggplot(data, aes(cd, mt, colour=pop)) + 
+  geom_point(size=2) + 
+  facet_wrap(~exp)
+
+# boxplots by exposure and population
+ggplot(data, aes(factor(cd), mt, fill=exp)) +
+  geom_boxplot() +
+  labs(x="Cadmium concentration", 
+       y="MT expression")
+
+ggplot(data, aes(pop, mt, fill = exp)) +
+  geom_boxplot()
+
+# qq-plot in order to check for normality
+ggplot(data, aes(sample = mt)) +
+  stat_qq() +
+  stat_qq_line() +
+  facet_wrap(~exp)
+
+# mean response curves with error bars
+ggplot(summ, aes(cd, mean, colour = pop, linetype = exp)) +
+  geom_line() + geom_point() +
+  geom_errorbar(aes(ymin = mean - se, ymax = mean + se), width = 2)
+
+# plot with linear regression per pop, per exp
+ggplot(data, aes(x=cd, y=mt, colour=pop, linetype = exp)) + 
+  geom_point() + 
+  geom_smooth(size=0.6, method=lm, se=TRUE)
+
+```
+
+```{r model development}
+
+```
+
+```{r results and discussion}
+
+```
