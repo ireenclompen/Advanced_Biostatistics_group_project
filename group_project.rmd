@@ -6,7 +6,7 @@ output: html_document
 ---
 
 ```{r setup}
-setwd("C:/Users/ireen/OneDrive - UGent/2026-2027/ST/group project")
+setwd("Advanced_biostatistics_group_project")
 data <- read.table("Data1.txt", header=TRUE)
 
 library(ggplot2)
