@@ -6,7 +6,7 @@ output: html_document
 ---
 
 ```{r setup}
-setwd("Advanced_biostatistics_group_project")
+setwd("Advanced_Biostatistics_group_project")
 data <- read.table("Data1.txt", header=TRUE)
 
 library(ggplot2)
